@@ -47,10 +47,14 @@ Braucht [elan](https://github.com/leanprover/elan). Die Lean-Version steht in
 python werkzeug/wortlaut.py
 ```
 
-Jedes wörtliche Zitat in einem Docstring wird mit dem Text auf
-[gesetze-im-internet.de](https://www.gesetze-im-internet.de) verglichen. Der
-Lauf wiederholt sich wöchentlich und schlägt fehl, sobald sich ein
-formalisiertes Gesetz ändert.
+Jedes wörtliche Zitat in einem Docstring wird mit dem Gesetzestext
+verglichen. Die zitierten Paragrafen liegen als Abbild in `quelle/`, geholt
+von [gesetze-im-internet.de](https://www.gesetze-im-internet.de). Einmal pro
+Woche vergleicht ein Lauf das Abbild mit der Quelle und schlägt fehl, sobald
+sich ein formalisiertes Gesetz ändert. Ist die amtliche Seite nicht
+erreichbar, dient der tägliche Spiegel
+[QuantLaw/gesetze-im-internet](https://github.com/QuantLaw/gesetze-im-internet)
+als Ausweichquelle.
 
 ## Lizenz
 

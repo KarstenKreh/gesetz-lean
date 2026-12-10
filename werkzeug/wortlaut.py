@@ -1,7 +1,8 @@
+import json
 import re
 import sys
 
-from gii import WURZEL, Gesetz, glatt
+from gii import ABBILD, WURZEL, Gesetz, glatt
 
 DOC = re.compile(r"/--(.*?)-/", re.S)
 MODUL = re.compile(r"/-!(.*?)-/", re.S)
@@ -18,14 +19,20 @@ def nummern(zeichen, angabe):
     return alle if zeichen == "§§" else alle[:1]
 
 
-def pruefen(frisch):
+def schluessel(nummer):
+    return (int(re.match(r"\d+", nummer).group()), nummer)
+
+
+def pruefen(laden):
     gesetze = {}
+    benutzt = {}
     fehler = []
     geprueft = 0
 
     def gesetz(kuerzel):
         if kuerzel not in gesetze:
-            gesetze[kuerzel] = Gesetz(kuerzel, frisch)
+            gesetze[kuerzel] = laden(kuerzel)
+            benutzt[kuerzel] = set()
         return gesetze[kuerzel]
 
     for datei in sorted((WURZEL / "Gesetz").rglob("*.lean")):
@@ -42,9 +49,10 @@ def pruefen(frisch):
             g = gesetz(kopf.group(3))
             texte = []
             for nr in nummern(kopf.group(1), kopf.group(2)):
+                benutzt[g.kuerzel].add(nr)
                 t = g.text(nr)
                 if t is None:
-                    fehler.append(f"{ort}:{zeile}: § {nr} {g.kuerzel} gibt es nicht")
+                    fehler.append(f"{ort}:{zeile}: § {nr} {g.kuerzel} fehlt in der Quelle")
                 else:
                     texte.append(t)
             zitate = [glatt(z) for z in ZITAT.findall(doc)]
@@ -67,13 +75,35 @@ def pruefen(frisch):
             geprueft += 1
             if angabe != gesetz(kuerzel).stand:
                 fehler.append(
-                    f"{ort}: {kuerzel} hat einen neuen Stand: „{gesetz(kuerzel).stand}“"
+                    f"{ort}: {kuerzel} hat den Stand „{gesetz(kuerzel).stand}“"
                 )
-    return geprueft, fehler
+    auszuege = {
+        k: gesetze[k].auszug(sorted(benutzt[k], key=schluessel)) for k in gesetze
+    }
+    return geprueft, fehler, auszuege
 
 
 def main():
-    geprueft, fehler = pruefen("--frisch" in sys.argv)
+    if "--aktualisieren" in sys.argv:
+        _, _, auszuege = pruefen(lambda k: Gesetz.aus_quelle(k, True))
+        ABBILD.mkdir(exist_ok=True)
+        for kuerzel, auszug in auszuege.items():
+            datei = ABBILD / f"{kuerzel.lower()}.json"
+            datei.write_text(
+                json.dumps(auszug, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+    geprueft, fehler, _ = pruefen(Gesetz.aus_abbild)
+    if "--frisch" in sys.argv:
+        _, _, auszuege = pruefen(lambda k: Gesetz.aus_quelle(k, True))
+        for kuerzel, auszug in auszuege.items():
+            alt = Gesetz.aus_abbild(kuerzel)
+            if auszug["stand"] != alt.stand:
+                fehler.append(f"{kuerzel}: neuer Stand in der Quelle: „{auszug['stand']}“")
+            for bez, text in auszug["normen"].items():
+                if alt.normen.get(bez) != text:
+                    fehler.append(f"{kuerzel}: {bez} hat in der Quelle einen neuen Wortlaut")
     for f in fehler:
         print(f)
     print(f"{geprueft} Angaben geprüft, {len(fehler)} Fehler")

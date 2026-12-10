@@ -6,8 +6,10 @@
   Docstring mit Fundstelle und Wortlaut, z. B. `/-- § 2 BGB: „…“ -/`.
   Wörtliche Zitate stehen in „…“ und müssen im genannten Paragrafen
   vorkommen. Sonst keine Kommentare.
-- Wortlaut prüfen mit `python werkzeug/wortlaut.py` (Quelle:
-  gesetze-im-internet.de, Python nur mit Standardbibliothek).
+- Wortlaut prüfen mit `python werkzeug/wortlaut.py`. Die Prüfung liest das
+  Abbild in `quelle/`. Nach neuen Zitaten oder einer Gesetzesänderung das
+  Abbild mit `--aktualisieren` neu von gesetze-im-internet.de holen.
+  `--frisch` vergleicht Abbild und Quelle. Python nur mit Standardbibliothek.
 - Bezeichner deutsch ohne Umlaute, Sätze nach Norm: `p104_nr1`.
 - Kein `sorry` auf `main`. Prüfen mit `lake build`.
 - Beispiele als `example … := by decide` in derselben Datei.
