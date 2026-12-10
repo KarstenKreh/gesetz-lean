@@ -21,8 +21,19 @@ Führt sie zu Ergebnissen, die niemand wollte?
 - BGB §§ 187–193: Fristen, Lebensalter (`Gesetz/BGB/Fristen.lean`)
 - BGB §§ 2, 104, 106: Volljährigkeit und Geschäftsfähigkeit zum Stichtag
   (`Gesetz/BGB/Geschaeftsfaehigkeit.lean`)
+- BWahlG §§ 1, 4, 5, 6: Sitzzuteilung, Sperrklausel, Zweitstimmendeckung
+  (`Gesetz/BWahlG/Sitzzuteilung.lean`)
 
 Beispiele für bewiesene Sätze über das Gesetz:
+
+- Kein negatives Stimmgewicht in der Oberverteilung: Bekommt eine Partei mehr
+  Zweitstimmen und bleiben alle anderen Stimmen gleich, verliert sie keinen
+  Sitz (`kein_negatives_stimmgewicht`).
+- Die Oberverteilung der Bundestagswahl 2025 ist nachgerechnet: Der Divisor
+  68.100 ergibt aus dem endgültigen Ergebnis der Bundeswahlleiterin genau die
+  amtlichen 630 Sitze (`oberverteilung_2025`). Zahlen aus
+  [Heft 3, Kapitel 6](https://bundeswahlleiterin.de/dam/jcr/7f69d540-a0cd-4bb4-a8ab-86edaa6f1258/btw25_sitzberechnung.pdf).
+- Ein Wahlkreissieger kann ohne Sitz bleiben (`wahlkreissieger_ohne_sitz`).
 
 - Wer am 29. Februar 2008 geboren ist, wird am 1. März 2026 volljährig.
 - Monatsfristen addieren sich nicht: Zweimal ein Monat ab dem 31. Januar

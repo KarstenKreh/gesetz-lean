@@ -54,8 +54,10 @@ von Sarah Lawsky zum Steuerrecht.
       findet Verweise auf weggefallene oder fehlende Paragrafen im selben
       Gesetz. Offen: Kandidaten von Hand prüfen, Freigabe, Funde als
       Lean-Sätze
-- [ ] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean`, amtliches Ergebnis
-      nachrechnen, Monotonie beweisen oder widerlegen
+- [x] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean`. Oberverteilung 2025
+      nachgerechnet, kein negatives Stimmgewicht in der Oberverteilung
+      bewiesen. Offen: Unterverteilung und Zweitstimmendeckung mit den
+      amtlichen Zahlen aller Länder und Wahlkreise
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
 - [ ] M7 Sozialleistungen: SGB II, WoGG, § 6a BKGG. Zielsatz: ein Fall, in dem
       mehr Brutto weniger verfügbares Einkommen ergibt
