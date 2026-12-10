@@ -1,5 +1,6 @@
 import io
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -22,8 +23,16 @@ def holen(kuerzel, frisch=False):
     anfrage = urllib.request.Request(
         ADRESSE.format(kuerzel.lower()), headers={"User-Agent": "gesetz-lean"}
     )
-    with urllib.request.urlopen(anfrage, timeout=60) as antwort:
-        archiv = zipfile.ZipFile(io.BytesIO(antwort.read()))
+    for versuch in range(5):
+        try:
+            with urllib.request.urlopen(anfrage, timeout=60) as antwort:
+                daten = antwort.read()
+            break
+        except OSError:
+            if versuch == 4:
+                raise
+            time.sleep(20 * (versuch + 1))
+    archiv = zipfile.ZipFile(io.BytesIO(daten))
     name = next(n for n in archiv.namelist() if n.endswith(".xml"))
     ziel.write_bytes(archiv.read(name))
     return ziel
