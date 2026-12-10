@@ -8,3 +8,16 @@
 - Bezeichner deutsch ohne Umlaute, Sätze nach Norm: `p104_nr1`.
 - Kein `sorry` auf `main`. Prüfen mit `lake build`.
 - Beispiele als `example … := by decide` in derselben Datei.
+
+## Modellierung
+
+- Normen direkt abbilden: Tatbestand als Eingabe, Rechtsfolge als Funktion,
+  je Norm ein Satz. Ausnahmen als Wenn-Kette in der Reihenfolge des Gesetzes.
+- Unbestimmte Rechtsbegriffe sind Eingaben (Feld oder Hypothese), nie
+  Ergebnis. Der Docstring nennt die Annahme.
+- Zwei Arten von Sätzen: Normsätze bilden den Wortlaut ab (`p104_nr1`). Sätze
+  über das Gesetz prüfen Eigenschaften wie Lückenlosigkeit (`voll_iff`).
+- Jede Datei nennt im Moduldocstring die Fassung des Gesetzes mit Datum.
+- Funde nie ohne Handprüfung gegen die amtliche Quelle und nie ohne Karstens
+  Freigabe veröffentlichen.
+- Plan und Stand stehen in `docs/PLAN.md`.

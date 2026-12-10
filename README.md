@@ -3,10 +3,24 @@
 Deutsches Recht in Lean 4 formalisiert. Normen werden zu Definitionen,
 Rechtsfolgen zu Sätzen, die Lean prüft.
 
+Das Ziel: den Inhalt von Normen so genau fassen, dass sich Eigenschaften des
+Gesetzes beweisen lassen. Ist eine Regelung lückenlos? Widerspricht sie sich?
+Führt sie zu Ergebnissen, die niemand wollte?
+
+## Was bewiesen ist und was nicht
+
+- Bewiesen ist, was aus dem Wortlaut logisch folgt.
+- Unbestimmte Rechtsbegriffe wie „krankhafte Störung der Geistestätigkeit“
+  entscheidet kein Beweiser. Sie gehen als Annahme in das Modell ein und sind
+  im Code als solche benannt.
+- Das Projekt ist keine Rechtsberatung und ersetzt keine Auslegung.
+
 ## Stand
 
 - BGB §§ 2, 104, 106: Volljährigkeit und Geschäftsfähigkeit
   (`Gesetz/BGB/Geschaeftsfaehigkeit.lean`)
+
+Der Plan steht in [docs/PLAN.md](docs/PLAN.md).
 
 ## Bauen
 
@@ -16,3 +30,8 @@ lake build
 
 Braucht [elan](https://github.com/leanprover/elan). Die Lean-Version steht in
 `lean-toolchain`. Keine Abhängigkeiten, kein Mathlib.
+
+## Lizenz
+
+Code: [Apache-2.0](LICENSE). Die zitierten Gesetzestexte sind amtliche Werke
+und gemeinfrei (§ 5 UrhG).

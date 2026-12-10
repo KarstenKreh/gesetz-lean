@@ -1,0 +1,70 @@
+# Plan
+
+Stand: 2026-12-10
+
+## Ziel
+
+Deutsches Recht in Lean 4 formalisieren und veröffentlichen. Fehler im Gesetz
+finden und transparent machen.
+
+Anspruch: das erste Projekt, das den Inhalt deutscher Normen (Tatbestand und
+Rechtsfolge) in Lean beweist.
+
+## Umfeld
+
+Für USA, Kanada, Indien, die Schweiz, Ungarn, Brasilien und Japan gibt es
+Lean-Projekte. Fast alle prüfen die Struktur: tote Verweise, Dubletten,
+unmögliche Daten. Für Deutschland hält
+[lexifina/global-law](https://github.com/lexifina/global-law) ein Git-Archiv
+der Bundesgesetze, zwei Lean-Beweise zu Verweisfehlern und ein Modell der
+Einkommensteuer 2025. Eine Formalisierung des Inhalts deutscher Normen gibt es
+dort nicht.
+
+Vorbilder für den Inhalt: [Catala](https://catala-lang.org) und die Arbeiten
+von Sarah Lawsky zum Steuerrecht.
+
+## Entscheidungen
+
+1. Zwei Stufen. Breite: Struktur aller Bundesgesetze. Tiefe: Inhalt einzelner
+   Gebiete.
+2. Gebiete in dieser Reihenfolge: Fristen (§§ 187–193 BGB), Wahlrecht
+   (Sitzzuteilung BWahlG), Sozialleistungen (Bürgergeld, Wohngeld,
+   Kinderzuschlag).
+3. Normen werden direkt modelliert: je Norm eine Definition und ein Satz. Ein
+   Gerüst für Regel und Ausnahme entsteht erst, wenn dieselbe Ausnahme-Form
+   dreimal auftaucht.
+4. Keine Abhängigkeit, kein Mathlib. Ist ein allgemeiner Beweis so nicht
+   machbar, werden konkrete Fälle bewiesen und der offene Satz steht unter
+   „Offene Sätze“.
+5. Textquelle ist [gesetze-im-internet.de](https://www.gesetze-im-internet.de)
+   als XML. Der Wortlaut in jedem Docstring wird automatisch gegen die Quelle
+   geprüft, bei jedem Push und wöchentlich.
+6. Lizenz Apache-2.0. Gesetzestexte sind gemeinfrei (§ 5 UrhG).
+7. Funde werden von Hand gegen die amtliche Quelle geprüft und erst nach
+   Freigabe durch Karsten veröffentlicht.
+
+## Meilensteine
+
+- [x] M1 Plan, Konventionen, Lizenz, Repo öffentlich
+- [ ] M2 Textpipeline: Gesetze holen (`werkzeug/`), Wortlaut der Docstrings
+      prüfen, wöchentlicher Lauf
+- [ ] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
+      Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen
+- [ ] M4 Verweisprüfung Bund: alle Bundesgesetze einlesen, Lean prüft, dass
+      jedes Verweisziel existiert, Fundliste zur Freigabe
+- [ ] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean`, amtliches Ergebnis
+      nachrechnen, Monotonie beweisen oder widerlegen
+- [ ] M6 Ankündigung mit Fundliste, nach Freigabe
+- [ ] M7 Sozialleistungen: SGB II, WoGG, § 6a BKGG. Zielsatz: ein Fall, in dem
+      mehr Brutto weniger verfügbares Einkommen ergibt
+
+## Risiken
+
+- „Recht ist keine Logik“: Annahmen offen ausweisen, rechnerische Gebiete
+  wählen.
+- Falscher Fund: Handprüfung und Freigabe vor Veröffentlichung.
+- Gesetz ändert sich: wöchentliche Wortlautprüfung.
+
+## Offene Sätze
+
+Noch keine.
