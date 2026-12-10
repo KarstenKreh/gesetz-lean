@@ -27,6 +27,11 @@ every week.
   for a person without children earning more than 1,200 euros gross per
   month, additional gross income adds nothing to disposable income while
   benefits continue.
+- Housing benefit (WoGG): the statutory formula with its rounding rules,
+  checked against twelve worked examples of the federal ministry, and a
+  proof that one euro of additional gross pay can remove the whole benefit,
+  because amounts below 10 euros are not paid. Not yet reviewed by a legal
+  expert.
 - 75 cross-references in federal law that point to repealed sections, 14 of
   them in fine or penalty provisions: [docs/FUNDE.md](docs/FUNDE.md),
   machine-readable as [docs/funde.csv](docs/funde.csv). Found by software,
@@ -70,6 +75,15 @@ Beispiele für bewiesene Sätze über das Gesetz:
 - Wer Grundsicherungsgeld bezieht und mehr als 1.200 Euro im Monat verdient,
   behält von jedem weiteren Euro nichts: Das verfügbare Einkommen bleibt
   gleich, solange der Leistungsbezug andauert (`mehr_brutto_kein_cent_mehr`).
+- Ein Euro mehr Lohn kann das ganze Wohngeld kosten: Wohngeld unter 10 Euro
+  wird nicht gezahlt (§ 21 Nr. 1 WoGG). Eine Person mit 500 Euro zu
+  berücksichtigender Miete bekommt bei 2.174 Euro Brutto 10 Euro Wohngeld,
+  bei 2.175 Euro keines, und hat mindestens 9 Euro weniger im Monat
+  (`ein_euro_mehr_brutto_neun_euro_weniger`). In einer Familie mit einem Kind
+  und ohne Kinderzuschlag fällt mit dem Wohngeld auch die Pauschale für
+  Teilhabe weg, zusammen mindestens 24 Euro
+  (`ein_euro_mehr_brutto_24_euro_weniger`). Beide Sprünge zeigt auch der
+  Wohngeldrechner des Bundesbauministeriums. Fachlich noch nicht geprüft.
 
 - Kein negatives Stimmgewicht in der Oberverteilung: Bekommt eine Partei mehr
   Zweitstimmen und bleiben alle anderen Stimmen gleich, verliert sie keinen
