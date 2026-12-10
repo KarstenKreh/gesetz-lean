@@ -13,7 +13,8 @@ Prozent“, „für den Teil des monatlichen Erwerbseinkommens, der 520 Euro üb
 mehr als 1 000 Euro beträgt, auf 30 Prozent“ und „für den Teil des monatlichen
 Erwerbseinkommens, der 1 000 Euro übersteigt und nicht mehr als 1 200 Euro beträgt, auf 10
 Prozent“. Mit minderjährigem Kind tritt an die Stelle von 1 200 Euro „ein Betrag von 1 500
-Euro“. Annahme: Erwerbseinkommen in vollen Euro, Ergebnis in Cent. -/
+Euro“. Annahme: Erwerbseinkommen ist das Brutto in vollen Euro, Ergebnis in Cent. Kein Fall
+des Absatzes 2b. -/
 def weitererAbsetzbetrag (mitKind : Bool) (erwerbseinkommen : Nat) : Nat :=
   20 * (min erwerbseinkommen 520 - 100) + 30 * (min erwerbseinkommen 1000 - 520) +
     10 * (min erwerbseinkommen (if mitKind then 1500 else 1200) - 1000)
@@ -53,6 +54,28 @@ theorem p11b_abs3_nr1 (mitKind : Bool) (e : Nat) (h1 : 100 ≤ e) (h2 : e ≤ 52
     weitererAbsetzbetrag mitKind e = 20 * (e - 100) := by
   unfold weitererAbsetzbetrag
   split <;> omega
+
+/-- § 11b Abs. 3 SGB II: Zwischen 520 und 1 000 Euro beläuft sich der Betrag für den
+übersteigenden Teil „auf 30 Prozent“. -/
+theorem p11b_abs3_nr2 (mitKind : Bool) (e : Nat) (h1 : 520 ≤ e) (h2 : e ≤ 1000) :
+    weitererAbsetzbetrag mitKind e = 8400 + 30 * (e - 520) := by
+  unfold weitererAbsetzbetrag
+  split <;> omega
+
+/-- § 11b Abs. 3 SGB II: Zwischen 1 000 und 1 200 Euro beläuft sich der Betrag für den
+übersteigenden Teil „auf 10 Prozent“. -/
+theorem p11b_abs3_nr3 (mitKind : Bool) (e : Nat) (h1 : 1000 ≤ e) (h2 : e ≤ 1200) :
+    weitererAbsetzbetrag mitKind e = 22800 + 10 * (e - 1000) := by
+  unfold weitererAbsetzbetrag
+  split <;> omega
+
+/-- § 11b Abs. 3 SGB II: Mit minderjährigem Kind tritt an die Stelle von 1 200 Euro „ein
+Betrag von 1 500 Euro“. -/
+theorem p11b_abs3_satz3 (e : Nat) (h1 : 1000 ≤ e) (h2 : e ≤ 1500) :
+    weitererAbsetzbetrag true e = 22800 + 10 * (e - 1000) := by
+  unfold weitererAbsetzbetrag
+  simp only [ite_true]
+  omega
 
 theorem absetzbetrag_waechst (mitKind : Bool) (a b : Nat) (h : a ≤ b) :
     weitererAbsetzbetrag mitKind a ≤ weitererAbsetzbetrag mitKind b := by

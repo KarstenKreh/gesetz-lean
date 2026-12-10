@@ -5,6 +5,12 @@ namespace Gesetz.BWahlG
 /-- § 1 Abs. 1 BWahlG: „Der Deutsche Bundestag besteht aus 630 Abgeordneten.“ -/
 def gesamtzahlDerSitze : Nat := 630
 
+/-- § 4 Abs. 1 Satz 2 BWahlG: „Von der Gesamtzahl der Sitze wird die Zahl der nach § 6 Absatz 2
+erfolgreichen Wahlkreisbewerber abgezogen.“ Annahme: Die Mehrheitsklausel des Absatzes 4 greift
+nicht. -/
+def verfuegbareSitze (erfolgreicheEinzelbewerber : Nat) : Nat :=
+  gesamtzahlDerSitze - erfolgreicheEinzelbewerber
+
 /-- § 5 Abs. 2 BWahlG: Der Zuteilungsdivisor als Bruch `zaehler / nenner`. „Der
 Zuteilungsdivisor wird so bestimmt, dass alle verfügbaren Sitze verteilt werden.“ -/
 structure Divisor where
@@ -40,6 +46,11 @@ Das Gesetz lässt ihn offen und im Zweifel das Los entscheiden. -/
 def sitze (d : Divisor) (stimmen : Nat) : Nat :=
   (2 * stimmen * d.nenner + d.zaehler) / (2 * d.zaehler)
 
+/-- § 5 Abs. 3 BWahlG: Dieselbe Rundung, nur wird ein Bruchteil von genau 0,5 abgerundet.
+Zahlenbruchteile „unter 0,5“ werden abgerundet, solche „über 0,5“ aufgerundet. -/
+def sitzeAb (d : Divisor) (stimmen : Nat) : Nat :=
+  (2 * stimmen * d.nenner + d.zaehler - 1) / (2 * d.zaehler)
+
 /-- § 5 Abs. 3 BWahlG: „Zahlenbruchteile, die gleich 0,5 sind, werden so ab- oder aufgerundet,
 dass die Anzahl der verfügbaren Sitze eingehalten wird; ergeben sich dabei mehrere mögliche
 Sitzzuteilungen, so entscheidet das vom Bundeswahlleiter zu ziehende Los.“ -/
@@ -72,13 +83,28 @@ def anfangsdivisor (stimmen : List Nat) (verfuegbar : Nat) : Divisor :=
   ⟨summe stimmen, verfuegbar⟩
 
 /-- § 4 Abs. 2 Satz 2 Nr. 2 BWahlG: Nicht berücksichtigt werden „Parteien, die weniger als
-5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen erhalten haben“. Annahme: Die
+5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen erhalten haben“. Nach der
+Entscheidung des Bundesverfassungsgerichts vom 30.7.2024 gilt die Vorschrift nur mit der
+Maßgabe fort, dass solche Parteien „nur dann nicht berücksichtigt werden, wenn ihre Bewerber in
+weniger als drei Wahlkreisen die meisten Erststimmen auf sich vereinigt haben“. Annahme: Die
 Ausnahme für „Parteien nationaler Minderheiten“ ist Eingabe. -/
-def ueberSperrklausel (zweitstimmen gueltige : Nat) (nationaleMinderheit : Bool) : Prop :=
+def ueberSperrklausel (zweitstimmen gueltige wahlkreissiege : Nat)
+    (nationaleMinderheit : Bool) : Prop :=
+  nationaleMinderheit = true ∨ 5 * gueltige ≤ 100 * zweitstimmen ∨ 3 ≤ wahlkreissiege
+
+instance (zweitstimmen gueltige wahlkreissiege : Nat) (nationaleMinderheit : Bool) :
+    Decidable (ueberSperrklausel zweitstimmen gueltige wahlkreissiege nationaleMinderheit) :=
+  inferInstanceAs (Decidable (_ ∨ _ ∨ _))
+
+/-- § 4 Abs. 2 Satz 2 Nr. 2 BWahlG: Der Wortlaut allein, ohne die Maßgabe des
+Bundesverfassungsgerichts. „Parteien, die weniger als 5 Prozent der im Wahlgebiet abgegebenen
+gültigen Zweitstimmen erhalten haben“, bleiben unberücksichtigt. -/
+def ueberSperrklauselNachWortlaut (zweitstimmen gueltige : Nat)
+    (nationaleMinderheit : Bool) : Prop :=
   nationaleMinderheit = true ∨ 5 * gueltige ≤ 100 * zweitstimmen
 
 instance (zweitstimmen gueltige : Nat) (nationaleMinderheit : Bool) :
-    Decidable (ueberSperrklausel zweitstimmen gueltige nationaleMinderheit) :=
+    Decidable (ueberSperrklauselNachWortlaut zweitstimmen gueltige nationaleMinderheit) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 /-- § 6 Abs. 1 Satz 3 BWahlG: „Der Erststimmenanteil ergibt sich aus der Teilung der Zahl der
@@ -184,6 +210,43 @@ theorem kein_negatives_stimmgewicht (vor nach : List Nat) (s t : Nat) (h : s ≤
   rw [summe_verteilung_anhang] at sd se
   omega
 
+theorem zuteilung_haengt_nicht_vom_divisor_ab (vor nach : List Nat) (s verfuegbar : Nat)
+    (d e : Divisor)
+    (hd : istZuteilungsdivisor d (vor ++ s :: nach) verfuegbar)
+    (he : istZuteilungsdivisor e (vor ++ s :: nach) verfuegbar) :
+    sitze d s = sitze e s :=
+  Nat.le_antisymm
+    (kein_negatives_stimmgewicht vor nach s s (Nat.le_refl s) verfuegbar d e hd he)
+    (kein_negatives_stimmgewicht vor nach s s (Nat.le_refl s) verfuegbar e d he hd)
+
+theorem div_vorgaenger (x z : Nat) (hz : 0 < z) (h : x % z ≠ 0) : (x - 1) / z = x / z := by
+  have h1 := Nat.div_add_mod x z
+  have h2 := Nat.mod_lt x hz
+  apply Nat.div_eq_of_lt_le
+  · rw [Nat.mul_comm]; omega
+  · rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm]; omega
+
+theorem rundung_ohne_halbe_gleich (d : Divisor) (hd : d.gueltig) (s : Nat)
+    (h : ¬ genauHalb d s) : sitze d s = sitzeAb d s := by
+  unfold sitze sitzeAb
+  unfold genauHalb at h
+  exact (div_vorgaenger _ _ (by have := hd.1; omega) h).symm
+
+theorem sperrklausel_wortlaut_weicht_ab :
+    ∃ zweitstimmen gueltige wahlkreissiege : Nat,
+      ueberSperrklausel zweitstimmen gueltige wahlkreissiege false ∧
+        ¬ ueberSperrklauselNachWortlaut zweitstimmen gueltige false :=
+  ⟨4, 100, 3, by decide, by decide⟩
+
+theorem sperrklausel_wortlaut_strenger (zweitstimmen gueltige wahlkreissiege : Nat)
+    (minderheit : Bool) (h : ueberSperrklauselNachWortlaut zweitstimmen gueltige minderheit) :
+    ueberSperrklausel zweitstimmen gueltige wahlkreissiege minderheit := by
+  unfold ueberSperrklauselNachWortlaut at h
+  unfold ueberSperrklausel
+  cases h with
+  | inl h => exact Or.inl h
+  | inr h => exact Or.inr (Or.inl h)
+
 theorem wahlkreissieger_ohne_sitz :
     ∃ (n : Nat) (sieger : List Wahlkreissieger) (w : Wahlkreissieger),
       w ∈ sieger ∧ ¬ gedeckt n sieger w :=
@@ -207,22 +270,35 @@ def sitze2025 : List Nat := [120, 164, 85, 152, 44, 64, 1]
 theorem oberverteilung_2025 : verteilung ⟨68100, 1⟩ zweitstimmen2025 = sitze2025 := by decide
 
 theorem divisor_2025 :
-    istZuteilungsdivisor ⟨68100, 1⟩ zweitstimmen2025 gesamtzahlDerSitze := by decide
+    istZuteilungsdivisor ⟨68100, 1⟩ zweitstimmen2025 (verfuegbareSitze 0) := by decide
+
+theorem divisorspanne_2025 :
+    istZuteilungsdivisor ⟨68064, 1⟩ zweitstimmen2025 630 ∧
+      istZuteilungsdivisor ⟨68138, 1⟩ zweitstimmen2025 630 ∧
+      summe (verteilung ⟨68063, 1⟩ zweitstimmen2025) = 631 ∧
+      summe (verteilung ⟨68139, 1⟩ zweitstimmen2025) = 629 := by decide
+
+theorem rundung_2025_ohne_halbe :
+    ∀ s ∈ zweitstimmen2025, ¬ genauHalb ⟨68100, 1⟩ s := by decide
 
 theorem anfangsdivisor_2025_vergibt_631 :
     summe (verteilung (anfangsdivisor zweitstimmen2025 gesamtzahlDerSitze) zweitstimmen2025) =
       631 := by decide
 
 theorem ssw_2025_nur_als_minderheit :
-    ueberSperrklausel 76138 49649512 true ∧ ¬ ueberSperrklausel 76138 49649512 false := by
+    ueberSperrklausel 76138 49649512 0 true ∧ ¬ ueberSperrklausel 76138 49649512 0 false := by
   decide
 
 example : sitze ⟨1000, 1⟩ 2499 = 2 := by decide
 example : sitze ⟨1000, 1⟩ 2501 = 3 := by decide
 example : genauHalb ⟨1000, 1⟩ 2500 := by decide
-example : ueberSperrklausel 5 100 false := by decide
-example : ¬ ueberSperrklausel 499 10000 false := by decide
-example : ueberSperrklausel 1 10000 true := by decide
+example : ueberSperrklausel 5 100 0 false := by decide
+example : ¬ ueberSperrklausel 499 10000 2 false := by decide
+example : ueberSperrklausel 499 10000 3 false := by decide
+example : ueberSperrklausel 1 10000 0 true := by decide
+example : sitzeAb ⟨1000, 1⟩ 2500 = 2 := by decide
+example : sitze ⟨1000, 1⟩ 2500 = 3 := by decide
+example : verfuegbareSitze 2 = 628 := by decide
 example : gedeckt 1 [⟨40000, 100000⟩, ⟨30000, 100000⟩] ⟨40000, 100000⟩ := by decide
 
 end Gesetz.BWahlG

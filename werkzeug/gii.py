@@ -88,7 +88,10 @@ class Gesetz:
             inhalt = norm.find("textdaten/text")
             if bez is None or inhalt is None:
                 continue
-            normen[glatt(bez)] = glatt(" ".join(inhalt.itertext()))
+            teile = list(inhalt.itertext())
+            for fussnoten in norm.iterfind("textdaten/fussnoten"):
+                teile += list(fussnoten.itertext())
+            normen[glatt(bez)] = glatt(" ".join(teile))
         return cls(kuerzel, stand, normen)
 
     @classmethod

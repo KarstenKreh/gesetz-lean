@@ -50,7 +50,8 @@ def endeNachMonaten : Anfang → Nat → Datum
 /-- §§ 187, 188 BGB: Letzter Tag der Frist. Bei einem Ereignis „wird bei der Berechnung der
 Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt“, beim
 Tagesbeginn „wird dieser Tag bei der Berechnung der Frist mitgerechnet“. „Eine nach Tagen
-bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.“ -/
+bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.“ Annahme: Die Frist dauert
+mindestens einen Tag oder eine Woche. -/
 def fristende : Anfang → Dauer → Datum
   | .ereignis e, .tage n => e.plusTage n
   | .tagesbeginn b, .tage n => b.plusTage (n - 1)
@@ -146,6 +147,50 @@ theorem p188_abs3 (e : Datum) (n : Nat)
   simp only [fristende, endeNachMonaten, plusMonate, monatsende] at *
   congr 1
   omega
+
+/-- § 188 Abs. 2 BGB: Beim Tagesbeginn endet die Monatsfrist an dem Tag, „welcher dem Tage
+vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht“. -/
+theorem p188_abs2_tagesbeginn (b : Datum) (n : Nat) (h1 : 1 < b.tag)
+    (h : b.tag - 1 ≤ (monatsende (b.plusMonate n).jahr (b.plusMonate n).monat).tag) :
+    (fristende (.tagesbeginn b) (.monate n)).tag = b.tag - 1 := by
+  simp only [fristende, endeNachMonaten, plusMonate, monatsende] at *
+  split <;> simp only <;> omega
+
+/-- § 188 Abs. 2 BGB: Beginnt die Monatsfrist mit dem Ersten, so ist der Tag, „welcher dem
+Tage vorhergeht“, der Letzte des Vormonats. -/
+theorem p188_abs2_monatserster (b : Datum) (n : Nat) (h1 : b.tag = 1) :
+    (fristende (.tagesbeginn b) (.monate (n + 1))).naechsterTag =
+      ⟨(b.plusMonate (n + 1)).jahr, (b.plusMonate (n + 1)).monat, 1⟩ := by
+  simp only [fristende, endeNachMonaten, plusMonate, monatsende, naechsterTag, h1]
+  simp only [ite_true, Nat.lt_irrefl, ite_false]
+  split
+  · congr 1 <;> omega
+  · congr 1 <;> omega
+
+/-- § 193 BGB: Ist der Tag ein Werktag, bleibt es bei ihm. Verschoben wird nur, wenn er „auf
+einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen
+Feiertag oder einen Sonnabend“ fällt. -/
+theorem p193_werktag_bleibt (feiertag : Datum → Bool) (d : Datum)
+    (h : keinWerktag feiertag d = false) : p193 feiertag d = d := by
+  simp [p193, naechsterWerktag, h]
+
+theorem naechsterWerktag_nicht_frueher (feiertag : Datum → Bool) (k : Nat) (d : Datum)
+    (h : d.gueltig) : d ≤ naechsterWerktag feiertag k d := by
+  induction k generalizing d with
+  | zero => rw [le_def]; exact Nat.le_refl _
+  | succ k ih =>
+    unfold naechsterWerktag
+    split
+    · have s := naechsterTag_spaeter d h
+      have w := ih d.naechsterTag (naechsterTag_gueltig d h)
+      rw [le_def] at *
+      rw [lt_def] at s
+      omega
+    · rw [le_def]; exact Nat.le_refl _
+
+theorem p193_nicht_frueher (feiertag : Datum → Bool) (d : Datum) (h : d.gueltig) :
+    d ≤ p193 feiertag d :=
+  naechsterWerktag_nicht_frueher feiertag 14 d h
 
 theorem ende_nicht_vor_ereignis (e : Datum) (h : e.gueltig) (d : Dauer) :
     e ≤ fristende (.ereignis e) d := by

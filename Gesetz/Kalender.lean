@@ -101,6 +101,70 @@ theorem naechsterTag_spaeter (d : Datum) (h : d.gueltig) : d < d.naechsterTag :=
     · simp only; omega
     · simp only; omega
 
+def tageBis (j : Nat) : Nat := 365 * j + j / 4 - j / 100 + j / 400
+
+theorem tageBis_folge (j : Nat) :
+    tageBis (j + 1) = tageBis j + 365 + (if schaltjahr (j + 1) then 1 else 0) := by
+  have e4 : (j + 1) / 4 = j / 4 + (if (j + 1) % 4 = 0 then 1 else 0) := by split <;> omega
+  have e100 : (j + 1) / 100 = j / 100 + (if (j + 1) % 100 = 0 then 1 else 0) := by
+    split <;> omega
+  have e400 : (j + 1) / 400 = j / 400 + (if (j + 1) % 400 = 0 then 1 else 0) := by
+    split <;> omega
+  have a : j / 100 ≤ j / 4 := by omega
+  unfold tageBis
+  rw [e4, e100, e400]
+  generalize j / 4 = x at a ⊢
+  generalize j / 100 = y at a ⊢
+  generalize j / 400 = z
+  by_cases hs : schaltjahr (j + 1)
+  · have hs' : ((j + 1) % 4 = 0 ∧ (j + 1) % 100 ≠ 0) ∨ (j + 1) % 400 = 0 := hs
+    simp only [hs, ↓reduceIte]
+    repeat' split
+    all_goals omega
+  · have hs' : ¬ (((j + 1) % 4 = 0 ∧ (j + 1) % 100 ≠ 0) ∨ (j + 1) % 400 = 0) := hs
+    simp only [hs, ↓reduceIte]
+    repeat' split
+    all_goals omega
+
+theorem tagNummer_eq (j m t : Nat) : tagNummer ⟨j, m, t⟩ =
+    tageBis (if m ≤ 2 then j - 1 else j)
+      + (153 * (if m ≤ 2 then m + 9 else m - 3) + 2) / 5 + t - 1 := rfl
+
+theorem tagNummer_naechsterTag (d : Datum) (h : d.gueltig) (hj : 1 ≤ d.jahr) :
+    d.naechsterTag.tagNummer = d.tagNummer + 1 := by
+  obtain ⟨j, m, t⟩ := d
+  have h : 1 ≤ m ∧ m ≤ 12 ∧ 1 ≤ t ∧ t ≤ tageImMonat j m := h
+  have hj : 1 ≤ j := hj
+  have hn : naechsterTag ⟨j, m, t⟩ =
+      if t < tageImMonat j m then ⟨j, m, t + 1⟩
+      else if m < 12 then ⟨j, m + 1, 1⟩ else ⟨j + 1, 1, 1⟩ := rfl
+  rw [hn]
+  by_cases h1 : t < tageImMonat j m
+  · simp only [h1, ↓reduceIte, tagNummer_eq]
+    generalize tageBis _ = x
+    generalize (153 * _ + 2) / 5 = y
+    omega
+  · have ht : t = tageImMonat j m := by omega
+    subst ht
+    simp only [h1, ↓reduceIte]
+    by_cases h2 : m < 12
+    · simp only [h2, ↓reduceIte, tagNummer_eq]
+      have f := tageBis_folge (j - 1)
+      have fj : j - 1 + 1 = j := by omega
+      rw [fj] at f
+      have hm : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨
+          m = 10 ∨ m = 11 := by omega
+      by_cases hs : schaltjahr j <;>
+        rcases hm with hm | hm | hm | hm | hm | hm | hm | hm | hm | hm | hm <;> subst hm <;>
+        simp [tageImMonat, hs] at f ⊢ <;> omega
+    · have hm : m = 12 := by omega
+      subst hm
+      simp [tageImMonat, tagNummer_eq]
+theorem wochentag_folgt (d : Datum) (h : d.gueltig) (hj : 1 ≤ d.jahr) :
+    (d.naechsterTag.tagNummer + 2) % 7 = ((d.tagNummer + 2) % 7 + 1) % 7 := by
+  rw [tagNummer_naechsterTag d h hj]
+  omega
+
 theorem plusTage_gueltig (d : Datum) (h : d.gueltig) (n : Nat) : (d.plusTage n).gueltig := by
   induction n with
   | zero => exact h
