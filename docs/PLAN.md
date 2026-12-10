@@ -46,7 +46,7 @@ von Sarah Lawsky zum Steuerrecht.
 ## Meilensteine
 
 - [x] M1 Plan, Konventionen, Lizenz, Repo öffentlich
-- [ ] M2 Textpipeline: Gesetze holen (`werkzeug/`), Wortlaut der Docstrings
+- [x] M2 Textpipeline: Gesetze holen (`werkzeug/`), Wortlaut der Docstrings
       prüfen, wöchentlicher Lauf
 - [ ] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
       Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen

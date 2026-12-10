@@ -1,3 +1,5 @@
+/-! BGB, Stand: „zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361“ -/
+
 namespace Gesetz.BGB
 
 structure Person where
@@ -5,7 +7,7 @@ structure Person where
   dauerhafteStoerung : Bool
   deriving Repr
 
-/-- § 2 BGB: Die Volljährigkeit tritt mit der Vollendung des 18. Lebensjahres ein. -/
+/-- § 2 BGB: „Die Volljährigkeit tritt mit der Vollendung des 18. Lebensjahres ein.“ -/
 def volljaehrig (p : Person) : Prop := 18 ≤ p.alter
 
 instance (p : Person) : Decidable (volljaehrig p) :=
@@ -22,23 +24,28 @@ inductive Stufe where
   | voll
   deriving DecidableEq, Repr
 
-/-- §§ 104, 106 BGB: Stufe der Geschäftsfähigkeit. -/
+/-- §§ 104, 106 BGB: Stufe der Geschäftsfähigkeit. „Geschäftsunfähig ist“, wer unter § 104
+fällt, „in der Geschäftsfähigkeit beschränkt“ der Minderjährige ab sieben Jahren. -/
 def geschaeftsfaehigkeit (p : Person) : Stufe :=
   if p.alter < 7 ∨ p.dauerhafteStoerung = true then .unfaehig
   else if p.alter < 18 then .beschraenkt
   else .voll
 
-/-- § 104 Nr. 1 BGB: Wer nicht das siebente Lebensjahr vollendet hat, ist geschäftsunfähig. -/
+/-- § 104 Nr. 1 BGB: Geschäftsunfähig ist, „wer nicht das siebente Lebensjahr vollendet hat“. -/
 theorem p104_nr1 (p : Person) (h : p.alter < 7) :
     geschaeftsfaehigkeit p = .unfaehig := by
   simp [geschaeftsfaehigkeit, h]
 
-/-- § 104 Nr. 2 BGB: Dauerhafte krankhafte Störung der Geistestätigkeit führt zur Geschäftsunfähigkeit. -/
+/-- § 104 Nr. 2 BGB: Geschäftsunfähig ist, „wer sich in einem die freie Willensbestimmung
+ausschließenden Zustand krankhafter Störung der Geistestätigkeit befindet, sofern nicht der
+Zustand seiner Natur nach ein vorübergehender ist“. Annahme: Ob ein solcher Zustand vorliegt,
+ist Eingabe (`dauerhafteStoerung`). -/
 theorem p104_nr2 (p : Person) (h : p.dauerhafteStoerung = true) :
     geschaeftsfaehigkeit p = .unfaehig := by
   simp [geschaeftsfaehigkeit, h]
 
-/-- § 106 BGB: Ein Minderjähriger, der das siebente Lebensjahr vollendet hat, ist beschränkt geschäftsfähig. -/
+/-- § 106 BGB: „Ein Minderjähriger, der das siebente Lebensjahr vollendet hat, ist nach Maßgabe
+der §§ 107 bis 113 in der Geschäftsfähigkeit beschränkt.“ -/
 theorem p106 (p : Person) (h7 : 7 ≤ p.alter) (hm : minderjaehrig p)
     (hs : p.dauerhafteStoerung = false) :
     geschaeftsfaehigkeit p = .beschraenkt := by

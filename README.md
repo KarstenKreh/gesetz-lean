@@ -31,6 +31,17 @@ lake build
 Braucht [elan](https://github.com/leanprover/elan). Die Lean-Version steht in
 `lean-toolchain`. Keine Abhängigkeiten, kein Mathlib.
 
+## Wortlaut prüfen
+
+```sh
+python werkzeug/wortlaut.py
+```
+
+Jedes wörtliche Zitat in einem Docstring wird mit dem Text auf
+[gesetze-im-internet.de](https://www.gesetze-im-internet.de) verglichen. Der
+Lauf wiederholt sich wöchentlich und schlägt fehl, sobald sich ein
+formalisiertes Gesetz ändert.
+
 ## Lizenz
 
 Code: [Apache-2.0](LICENSE). Die zitierten Gesetzestexte sind amtliche Werke
