@@ -85,15 +85,75 @@ von Sarah Lawsky zum Steuerrecht.
         Erst wenn ein starker inhaltlicher Fund da ist, zum Beispiel aus M7.
         Die größte Bühne bekommt das stärkste Ergebnis
   - [ ] Rechtsinformatik (IRIS Salzburg): Frist prüfen
-- [ ] M7 Sozialleistungen, in Bausteinen:
-  - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
-        (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
-        Erwerbseinkommen bleibt das verfügbare Einkommen im Leistungsbezug
-        gleich.
-  - [ ] Netto aus Brutto: Lohnsteuer und Sozialbeiträge statt Eingabe
-  - [ ] Wohngeld (WoGG) und Kinderzuschlag (§ 6a BKGG)
-  - [ ] Zielsatz: ein Fall, in dem mehr Brutto weniger verfügbares Einkommen
-        ergibt, über mehrere Gesetze hinweg
+- [ ] M7 Sozialleistungen: Feinplan im Abschnitt „M7 im Einzelnen“
+
+## M7 im Einzelnen
+
+Ziel: ein bewiesener Fall, in dem mehr Brutto weniger verfügbares Einkommen
+ergibt. Gezeigt wird nur, was aus dem Wortlaut folgt. Bewertet wird nicht.
+
+Rechtsstand gelesen am 2026-12-10: WoGG, BKGG, SGB II und SGB VIII in der
+Fassung von gesetze-im-internet.de. Das Bürgergeld heißt dort inzwischen
+Grundsicherungsgeld.
+
+### Zwei Arten von Fällen
+
+- Sprung: Eine Leistung fällt an einer Grenze ganz weg. Beispiel: Wohngeld
+  unter 10 Euro wird nicht gezahlt (§ 21 Nr. 1 WoGG). Ein Sprung braucht kein
+  Steuerrecht. Es genügt die Annahme, dass das Netto höchstens um den
+  Bruttozuwachs steigt.
+- Gleitender Entzug: Steuer, Beiträge, Wohngeld und Kinderzuschlag nehmen
+  zusammen mehr weg, als dazukommt. Das ist der Fall aus der Forschung
+  (ifo/ZEW). Er braucht das Netto aus dem Brutto, also Lohnsteuer und
+  Sozialbeiträge.
+
+Vorrechnung vom 2026-12-10 (Python, noch nicht in Lean): eine Person, zu
+berücksichtigende Miete 500 Euro. Bei 2.174 Euro Brutto beträgt das Wohngeld
+10 Euro, bei 2.175 Euro entfällt es.
+
+### Stufen
+
+- [x] Stufe 0: § 11b SGB II, Absetzbeträge vom Erwerbseinkommen
+      (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
+      Erwerbseinkommen bleibt das verfügbare Einkommen im Leistungsbezug
+      gleich.
+- [ ] Stufe 1: Wohngeld (`Gesetz/WoGG/Hoehe.lean`). § 19 mit Anlage 2 und 3
+      als Festkommarechnung in `Nat`, § 21 Nr. 1, dazu § 13 Abs. 2, § 14
+      Abs. 1 und § 16 für den Weg vom Brutto zum Gesamteinkommen. Sätze:
+      Wohngeld ist nie 1 bis 9 Euro. Zielsatz Sprung: Für jedes Netto, das
+      höchstens um den Bruttozuwachs steigt, sinkt das verfügbare Einkommen
+      im Vorrechnungsfall um mindestens 9 Euro. Prüfung des Modells: drei
+      Fälle gegen den Wohngeldrechner des Bundes.
+- [ ] Stufe 2: Folgen des Wegfalls. § 6b BKGG knüpft Bildung und Teilhabe an
+      den Bezug von Wohngeld oder Kinderzuschlag, § 90 Abs. 4 SGB VIII den
+      Erlass des Kita-Beitrags. Satz: Mit dem letzten Euro Wohngeld entfallen
+      auch diese Ansprüche, wenn kein Kinderzuschlag bezogen wird. Beträge
+      nach § 28 SGB II, Kita-Beitrag als Eingabe. Nach dem Wegfall bleibt die
+      Einzelprüfung der Zumutbarkeit, das steht im Docstring.
+- [ ] Stufe 3: Netto aus Brutto für Arbeitnehmer, Steuerklasse I und II:
+      Beitragssätze, § 32a EStG, Lohnsteuer nur so weit, wie der Fall sie
+      braucht. Prüfung gegen den Lohnsteuerrechner des BMF.
+- [ ] Stufe 4: Kinderzuschlag (§ 6a BKGG) und gleitender Entzug. Suche per
+      Skript über Brutto, Miete und Haushalt, Beweis der Treffer in Lean.
+      Haushalte: Alleinerziehende mit einem Kind, Paar mit zwei Kindern.
+
+### Annahmen, die Eingaben bleiben
+
+Zu berücksichtigende Miete (Höchstbetrag, Mietenstufe, Heizkosten- und
+Klimakomponente), Zahl der Haushaltsmitglieder, Bedarf nach dem SGB II,
+Kita-Beitrag, kein Vermögen, nur Lohn aus einer Beschäftigung, das ganze Jahr
+gleich hoch.
+
+### Abbruch
+
+Stufe 1 und 2 stehen für sich. Findet die Suche in Stufe 4 für beide
+Haushalte keinen Fall über 100 Prozent, wird das als Ergebnis festgehalten,
+mit dem abgesuchten Bereich.
+
+### Veröffentlichung
+
+Jeder Fund aus M7 geht vor einer Ankündigung an Karsten: der Fall in Zahlen,
+die Normen, die Annahmen, die Gegenprobe am amtlichen Rechner.
 
 ## Risiken
 
