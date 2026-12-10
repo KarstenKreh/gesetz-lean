@@ -81,7 +81,10 @@ von Sarah Lawsky zum Steuerrecht.
   - [x] Meldung an das Kompetenzzentrum RIS beim Bundesamt für Justiz
         (2026-12-10), Liste als CSV
   - [x] Lean Zulip, Kanal „Project announcements“ (2026-12-10)
-  - [ ] LinkedIn, Hacker News, Rechtsinformatik, Presse: Texte nach Freigabe
+  - [ ] LinkedIn, Hacker News, Presse: zurückgestellt (Karsten, 2026-12-10).
+        Erst wenn ein starker inhaltlicher Fund da ist, zum Beispiel aus M7.
+        Die größte Bühne bekommt das stärkste Ergebnis
+  - [ ] Rechtsinformatik (IRIS Salzburg): Frist prüfen
 - [ ] M7 Sozialleistungen, in Bausteinen:
   - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
         (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
