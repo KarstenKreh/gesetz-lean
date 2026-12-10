@@ -58,13 +58,11 @@ von Sarah Lawsky zum Steuerrecht.
       prüfen, wöchentlicher Lauf
 - [x] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
       Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen
-- [ ] M4 Verweisprüfung Bund: Werkzeug `werkzeug/verweise.py` steht. Alle 189
+- [x] M4 Verweisprüfung Bund: Werkzeug `werkzeug/verweise.py`. Alle 189
       Kandidaten „weggefallen“ sind gelesen, 93 Verweise gegen das amtliche XML
-      bestätigt, mit Lexifina abgeglichen. Die Liste liegt lokal und ist nicht
-      veröffentlicht. Freigabe von Karsten am 2026-12-10. Offen: Liste als
-      `docs/FUNDE.md` veröffentlichen (75 Fehler, 18 weitere getrennt, Hinweis
-      „maschinell gefunden, am amtlichen Text bestätigt, rechtlich nicht
-      bewertet“, ein Satz zu Lexifina) und im README verlinken
+      bestätigt, mit Lexifina abgeglichen. Nach Karstens Freigabe vom
+      2026-12-10 veröffentlicht als `docs/FUNDE.md`: 75 Fehler, 18 weitere
+      getrennt, rechtlich nicht bewertet
 - [x] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean` und
       `Gesetz/BWahlG/Wahl2025.lean`. Ober- und Unterverteilung 2025 und die
       Zweitstimmendeckung aller 299 Wahlkreise stimmen mit dem amtlichen

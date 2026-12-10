@@ -63,6 +63,14 @@ Beispiele für bewiesene Sätze über das Gesetz:
 
 Der Plan steht in [docs/PLAN.md](docs/PLAN.md).
 
+## Funde im Bundesrecht
+
+Ein Werkzeug prüft die Verweise in 4.239 Gesetzen und Verordnungen des
+Bundes. 75 Verweise zeigen auf einen Paragrafen, der weggefallen ist, 14 davon
+in Bußgeld- und Strafvorschriften. Die Liste steht in
+[docs/FUNDE.md](docs/FUNDE.md): maschinell gefunden, am amtlichen Text
+bestätigt, rechtlich nicht bewertet.
+
 ## Bauen
 
 ```sh
