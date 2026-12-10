@@ -13,6 +13,8 @@ Das Ergebnis sind 75 Fehler: 14 in Bußgeld- und Strafvorschriften und 61 in
 gewöhnlichen Verweisen. 18 weitere Verweise stehen getrennt weiter unten. Bei
 ihnen ist offen, ob ein Fehler vorliegt.
 
+Maschinenlesbar: [funde.csv](funde.csv), erzeugt mit `python werkzeug/funde.py`.
+
 ## Was geprüft ist und was nicht
 
 - Geprüft: Jeder Eintrag ist am amtlichen Text von

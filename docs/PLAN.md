@@ -69,6 +69,14 @@ von Sarah Lawsky zum Steuerrecht.
       Ergebnis überein. Kein negatives Stimmgewicht in der Oberverteilung
       bewiesen
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
+  - [x] Auffindbar: Themen und Beschreibung auf GitHub, englische Kurzfassung
+        im README, `CITATION.cff`, Fundliste als `docs/funde.csv`
+  - [ ] Release mit DOI über Zenodo (Karsten verbindet Zenodo mit GitHub,
+        dann Tag `v0.1.0`)
+  - [ ] Reservoir: nimmt das Paket von selbst auf, sobald das Repo zwei
+        Sterne hat
+  - [ ] Lean Zulip, Lexifina, Rechtsinformatik, Bundesamt für Justiz, Presse:
+        Texte nach Freigabe
 - [ ] M7 Sozialleistungen, in Bausteinen:
   - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
         (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro

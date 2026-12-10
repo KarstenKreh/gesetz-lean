@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Wenn Sie dieses Projekt verwenden, zitieren Sie es bitte so. / If you use this project, please cite it as below."
+title: "gesetz-lean: Deutsches Recht in Lean 4"
+abstract: >-
+  German federal law formalised in Lean 4. Statutory provisions become
+  definitions, legal consequences become machine-checked theorems. Includes
+  deadline computation (§§ 187-193 BGB), the seat allocation of the 2025
+  Bundestag election recomputed from official data, earned-income deductions
+  under SGB II, and a list of cross-references to repealed sections in federal
+  law, checked against the official text.
+type: software
+authors:
+  - given-names: Karsten
+    family-names: Kreh
+repository-code: "https://github.com/KarstenKreh/gesetz-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - German law
+  - legal informatics
+  - computational law
+  - rules as code

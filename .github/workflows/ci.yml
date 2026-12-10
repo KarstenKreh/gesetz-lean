@@ -20,5 +20,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python werkzeug/wortlaut.py
+      - run: python werkzeug/funde.py --pruefen
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python werkzeug/wortlaut.py --frisch

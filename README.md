@@ -7,6 +7,32 @@ Das Ziel: den Inhalt von Normen so genau fassen, dass sich Eigenschaften des
 Gesetzes beweisen lassen. Ist eine Regelung lückenlos? Widerspricht sie sich?
 Führt sie zu Ergebnissen, die niemand wollte?
 
+## English summary
+
+German federal law formalised in Lean 4, without Mathlib. Provisions become
+definitions, legal consequences become theorems that Lean checks. Every
+docstring quotes the statute, and a script compares each quote with the
+official text on [gesetze-im-internet.de](https://www.gesetze-im-internet.de)
+every week.
+
+- Deadlines under §§ 187–193 BGB on a verified calendar.
+- Bundestag election 2025: apportionment, distribution to state lists and the
+  new second-vote coverage rule, recomputed for all 299 constituencies from
+  the official data. Includes a proof that the statutory text of the 5 %
+  threshold and the law in force since the Federal Constitutional Court's
+  ruling of 30 July 2024 diverge.
+- Basic income support (SGB II): earned-income deductions, with a proof that
+  for a person without children earning more than 1,200 euros gross per
+  month, additional gross income adds nothing to disposable income while
+  benefits continue.
+- 75 cross-references in federal law that point to repealed sections, 14 of
+  them in fine or penalty provisions: [docs/FUNDE.md](docs/FUNDE.md),
+  machine-readable as [docs/funde.csv](docs/funde.csv). Found by software,
+  confirmed against the official text, not legally assessed.
+
+Not legal advice. Code and documentation are in German; issues in English
+are welcome.
+
 ## Was bewiesen ist und was nicht
 
 - Bewiesen ist, was aus dem Wortlaut logisch folgt.
