@@ -18,6 +18,17 @@ def glatt(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+ROEMISCH = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8,
+            "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIV": 14}
+
+
+def ordner(kuerzel):
+    buch = re.fullmatch(r"SGB ([IVX]+)", kuerzel)
+    if buch:
+        return f"sgb_{ROEMISCH[buch.group(1)]}"
+    return kuerzel.lower()
+
+
 def abrufen(adresse, versuche):
     anfrage = urllib.request.Request(adresse, headers={"User-Agent": "gesetz-lean"})
     for versuch in range(versuche):
@@ -43,7 +54,7 @@ def gespiegelt(kuerzel):
 
 
 def holen(kuerzel, frisch=False):
-    kuerzel = kuerzel.lower()
+    kuerzel = ordner(kuerzel)
     ziel = ABLAGE / f"{kuerzel}.xml"
     if ziel.exists() and not frisch:
         return ziel
@@ -82,7 +93,7 @@ class Gesetz:
 
     @classmethod
     def aus_abbild(cls, kuerzel):
-        datei = ABBILD / f"{kuerzel.lower()}.json"
+        datei = ABBILD / f"{ordner(kuerzel)}.json"
         if not datei.exists():
             return cls(kuerzel, "", {})
         daten = json.loads(datei.read_text(encoding="utf-8"))

@@ -23,8 +23,14 @@ Führt sie zu Ergebnissen, die niemand wollte?
   (`Gesetz/BGB/Geschaeftsfaehigkeit.lean`)
 - BWahlG §§ 1, 4, 5, 6: Sitzzuteilung, Sperrklausel, Zweitstimmendeckung
   (`Gesetz/BWahlG/Sitzzuteilung.lean`)
+- SGB II §§ 11, 11b, 19: Absetzbeträge vom Erwerbseinkommen
+  (`Gesetz/SGB2/Erwerbseinkommen.lean`)
 
 Beispiele für bewiesene Sätze über das Gesetz:
+
+- Wer Grundsicherungsgeld bezieht und mehr als 1.200 Euro im Monat verdient,
+  behält von jedem weiteren Euro nichts: Das verfügbare Einkommen bleibt
+  gleich, solange der Leistungsbezug andauert (`mehr_brutto_kein_cent_mehr`).
 
 - Kein negatives Stimmgewicht in der Oberverteilung: Bekommt eine Partei mehr
   Zweitstimmen und bleiben alle anderen Stimmen gleich, verliert sie keinen

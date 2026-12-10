@@ -59,8 +59,15 @@ von Sarah Lawsky zum Steuerrecht.
       bewiesen. Offen: Unterverteilung und Zweitstimmendeckung mit den
       amtlichen Zahlen aller Länder und Wahlkreise
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
-- [ ] M7 Sozialleistungen: SGB II, WoGG, § 6a BKGG. Zielsatz: ein Fall, in dem
-      mehr Brutto weniger verfügbares Einkommen ergibt
+- [ ] M7 Sozialleistungen, in Bausteinen:
+  - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
+        (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
+        Erwerbseinkommen bleibt das verfügbare Einkommen im Leistungsbezug
+        gleich.
+  - [ ] Netto aus Brutto: Lohnsteuer und Sozialbeiträge statt Eingabe
+  - [ ] Wohngeld (WoGG) und Kinderzuschlag (§ 6a BKGG)
+  - [ ] Zielsatz: ein Fall, in dem mehr Brutto weniger verfügbares Einkommen
+        ergibt, über mehrere Gesetze hinweg
 
 ## Risiken
 

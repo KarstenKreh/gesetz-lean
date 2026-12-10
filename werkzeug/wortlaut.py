@@ -2,12 +2,13 @@ import json
 import re
 import sys
 
-from gii import ABBILD, WURZEL, Gesetz, glatt
+from gii import ABBILD, WURZEL, Gesetz, glatt, ordner
 
 DOC = re.compile(r"/--(.*?)-/", re.S)
 MODUL = re.compile(r"/-!(.*?)-/", re.S)
-KOPF = re.compile(r"^(§§?)\s*(.+?)\s+([A-Z][A-Za-z0-9]*)\s*:")
-STAND = re.compile(r"^([A-Z][A-Za-z0-9]*), Stand:")
+NAME = r"(SGB [IVX]+|[A-Z][A-Za-z0-9]*)"
+KOPF = re.compile(rf"^(§§?)\s*(.+?)\s+{NAME}\s*:")
+STAND = re.compile(rf"^{NAME}, Stand:")
 ZITAT = re.compile(r"„(.*?)“", re.S)
 ZUSATZ = re.compile(r"\b(Abs\.|Nr\.|Satz|Buchstabe|Halbsatz)\s*\d+[a-z]?")
 NUMMER = re.compile(r"\d+[a-z]?")
@@ -88,7 +89,7 @@ def main():
         _, _, auszuege = pruefen(lambda k: Gesetz.aus_quelle(k, True))
         ABBILD.mkdir(exist_ok=True)
         for kuerzel, auszug in auszuege.items():
-            datei = ABBILD / f"{kuerzel.lower()}.json"
+            datei = ABBILD / f"{ordner(kuerzel)}.json"
             datei.write_text(
                 json.dumps(auszug, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
