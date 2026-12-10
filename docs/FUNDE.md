@@ -31,6 +31,9 @@ Maschinenlesbar: [funde.csv](funde.csv), erzeugt mit `python werkzeug/funde.py`.
   im Gesetz ganz fehlt, sind nicht geprüft und stehen hier nicht.
 - Keine Rechtsberatung.
 
+Gemeldet am 10. Dezember 2026 an das Kompetenzzentrum Rechtsinformationssystem
+des Bundes beim Bundesamt für Justiz, das gesetze-im-internet.de betreut.
+
 Ein Eintrag falsch? Bitte ein
 [Issue](https://github.com/KarstenKreh/gesetz-lean/issues) öffnen.
 

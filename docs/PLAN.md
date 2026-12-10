@@ -76,8 +76,12 @@ von Sarah Lawsky zum Steuerrecht.
   - [x] Software Heritage: Archivierung angestoßen
   - [ ] Reservoir: nimmt das Paket von selbst auf, sobald das Repo zwei
         Sterne hat
-  - [ ] Lean Zulip, Lexifina, Rechtsinformatik, Bundesamt für Justiz, Presse:
-        Texte nach Freigabe
+  - [x] Mail an Lexifina (2026-12-10): sieben Funde, die dort fehlen, Bitte
+        um gegenseitige Verweise
+  - [x] Meldung an das Kompetenzzentrum RIS beim Bundesamt für Justiz
+        (2026-12-10), Liste als CSV
+  - [ ] Lean Zulip, LinkedIn, Hacker News, Rechtsinformatik, Presse: Texte
+        nach Freigabe
 - [ ] M7 Sozialleistungen, in Bausteinen:
   - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
         (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
