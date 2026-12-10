@@ -14,6 +14,7 @@ date-released: 2026-12-10
 authors:
   - given-names: Karsten
     family-names: Kreh
+doi: "10.5281/zenodo.25047492"
 repository-code: "https://github.com/KarstenKreh/gesetz-lean"
 license: Apache-2.0
 keywords:

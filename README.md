@@ -1,5 +1,7 @@
 # gesetz-lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25047492.svg)](https://doi.org/10.5281/zenodo.25047492)
+
 Deutsches Recht in Lean 4 formalisiert. Normen werden zu Definitionen,
 Rechtsfolgen zu Sätzen, die Lean prüft.
 
@@ -120,6 +122,11 @@ sich ein formalisiertes Gesetz ändert. Ist die amtliche Seite nicht
 erreichbar, dient der tägliche Spiegel
 [QuantLaw/gesetze-im-internet](https://github.com/QuantLaw/gesetze-im-internet)
 als Ausweichquelle.
+
+## Zitieren
+
+DOI für alle Versionen: [10.5281/zenodo.25047492](https://doi.org/10.5281/zenodo.25047492).
+GitHub zeigt die Angaben aus `CITATION.cff` unter „Cite this repository“.
 
 ## Lizenz
 

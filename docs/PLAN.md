@@ -71,8 +71,9 @@ von Sarah Lawsky zum Steuerrecht.
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
   - [x] Auffindbar: Themen und Beschreibung auf GitHub, englische Kurzfassung
         im README, `CITATION.cff`, Fundliste als `docs/funde.csv`
-  - [ ] Release mit DOI über Zenodo (Karsten verbindet Zenodo mit GitHub,
-        dann Tag `v0.1.0`)
+  - [x] Release `v0.1.0` mit DOI über Zenodo: 10.5281/zenodo.25047492 (alle
+        Versionen), neue Releases archiviert Zenodo von selbst
+  - [x] Software Heritage: Archivierung angestoßen
   - [ ] Reservoir: nimmt das Paket von selbst auf, sobald das Repo zwei
         Sterne hat
   - [ ] Lean Zulip, Lexifina, Rechtsinformatik, Bundesamt für Justiz, Presse:
