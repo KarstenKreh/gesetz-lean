@@ -48,7 +48,7 @@ von Sarah Lawsky zum Steuerrecht.
 - [x] M1 Plan, Konventionen, Lizenz, Repo öffentlich
 - [x] M2 Textpipeline: Gesetze holen (`werkzeug/`), Wortlaut der Docstrings
       prüfen, wöchentlicher Lauf
-- [ ] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
+- [x] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
       Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen
 - [ ] M4 Verweisprüfung Bund: alle Bundesgesetze einlesen, Lean prüft, dass
       jedes Verweisziel existiert, Fundliste zur Freigabe

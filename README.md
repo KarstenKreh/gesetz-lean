@@ -17,8 +17,18 @@ Führt sie zu Ergebnissen, die niemand wollte?
 
 ## Stand
 
-- BGB §§ 2, 104, 106: Volljährigkeit und Geschäftsfähigkeit
+- Kalender: Datum, Schaltjahr, Wochentag (`Gesetz/Kalender.lean`)
+- BGB §§ 187–193: Fristen, Lebensalter (`Gesetz/BGB/Fristen.lean`)
+- BGB §§ 2, 104, 106: Volljährigkeit und Geschäftsfähigkeit zum Stichtag
   (`Gesetz/BGB/Geschaeftsfaehigkeit.lean`)
+
+Beispiele für bewiesene Sätze über das Gesetz:
+
+- Wer am 29. Februar 2008 geboren ist, wird am 1. März 2026 volljährig.
+- Monatsfristen addieren sich nicht: Zweimal ein Monat ab dem 31. Januar
+  endet am 28. März, zwei Monate enden am 31. März (`monate_nicht_additiv`).
+- § 190 BGB lässt zwei Lesarten zu, die zu verschiedenen Fristenden führen
+  (`p190_lesarten_weichen_ab`).
 
 Der Plan steht in [docs/PLAN.md](docs/PLAN.md).
 
