@@ -7,7 +7,7 @@ from gii import ABBILD, WURZEL, Gesetz, glatt, ordner
 DOC = re.compile(r"/--(.*?)-/", re.S)
 MODUL = re.compile(r"/-!(.*?)-/", re.S)
 NAME = r"(SGB [IVX]+|[A-Z][A-Za-z0-9]*)"
-KOPF = re.compile(rf"^(§§?)\s*(.+?)\s+{NAME}\s*:")
+KOPF = re.compile(rf"^(§§?|Anlage)\s*(.+?)\s+{NAME}\s*:")
 STAND = re.compile(rf"^{NAME}, Stand:")
 ZITAT = re.compile(r"„(.*?)“", re.S)
 ZUSATZ = re.compile(r"\b(Abs\.|Nr\.|Satz|Buchstabe|Halbsatz)\s*\d+[a-z]?")
@@ -20,8 +20,8 @@ def nummern(zeichen, angabe):
     return alle if zeichen == "§§" else alle[:1]
 
 
-def schluessel(nummer):
-    return (int(re.match(r"\d+", nummer).group()), nummer)
+def schluessel(bez):
+    return (bez.startswith("Anlage"), int(re.search(r"\d+", bez).group()), bez)
 
 
 def pruefen(laden):
@@ -49,11 +49,13 @@ def pruefen(laden):
             zeile = quelle.count("\n", 0, treffer.start()) + 1
             g = gesetz(kopf.group(3))
             texte = []
+            art = "Anlage" if kopf.group(1) == "Anlage" else "§"
             for nr in nummern(kopf.group(1), kopf.group(2)):
-                benutzt[g.kuerzel].add(nr)
-                t = g.text(nr)
+                bez = f"{art} {nr}"
+                benutzt[g.kuerzel].add(bez)
+                t = g.text(bez)
                 if t is None:
-                    fehler.append(f"{ort}:{zeile}: § {nr} {g.kuerzel} fehlt in der Quelle")
+                    fehler.append(f"{ort}:{zeile}: {bez} {g.kuerzel} fehlt in der Quelle")
                 else:
                     texte.append(t)
             zitate = [glatt(z) for z in ZITAT.findall(doc)]

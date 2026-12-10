@@ -117,19 +117,26 @@ berücksichtigende Miete 500 Euro. Bei 2.174 Euro Brutto beträgt das Wohngeld
       (`Gesetz/SGB2/Erwerbseinkommen.lean`). Bewiesen: Ab 1.200 Euro
       Erwerbseinkommen bleibt das verfügbare Einkommen im Leistungsbezug
       gleich.
-- [ ] Stufe 1: Wohngeld (`Gesetz/WoGG/Hoehe.lean`). § 19 mit Anlage 2 und 3
-      als Festkommarechnung in `Nat`, § 21 Nr. 1, dazu § 13 Abs. 2, § 14
-      Abs. 1 und § 16 für den Weg vom Brutto zum Gesamteinkommen. Sätze:
-      Wohngeld ist nie 1 bis 9 Euro. Zielsatz Sprung: Für jedes Netto, das
-      höchstens um den Bruttozuwachs steigt, sinkt das verfügbare Einkommen
-      im Vorrechnungsfall um mindestens 9 Euro. Prüfung des Modells: drei
-      Fälle gegen den Wohngeldrechner des Bundes.
-- [ ] Stufe 2: Folgen des Wegfalls. § 6b BKGG knüpft Bildung und Teilhabe an
-      den Bezug von Wohngeld oder Kinderzuschlag, § 90 Abs. 4 SGB VIII den
-      Erlass des Kita-Beitrags. Satz: Mit dem letzten Euro Wohngeld entfallen
-      auch diese Ansprüche, wenn kein Kinderzuschlag bezogen wird. Beträge
-      nach § 28 SGB II, Kita-Beitrag als Eingabe. Nach dem Wegfall bleibt die
-      Einzelprüfung der Zumutbarkeit, das steht im Docstring.
+- [x] Stufe 1: Wohngeld (`Gesetz/WoGG/Hoehe.lean`). § 19 mit Anlage 2 und 3
+      als Festkommarechnung, § 21 Nr. 1, dazu § 13 Abs. 2, § 14 Abs. 1 und
+      § 16 für den Weg vom Brutto zum Gesamteinkommen. Bewiesen: Wohngeld ist
+      nie 1 bis 9 Euro. Eine Person, Miete 500 Euro: Bei 2.175 statt 2.174
+      Euro Brutto sinkt das verfügbare Einkommen um mindestens 9 Euro, für
+      jedes Netto, das höchstens um den Bruttozuwachs steigt. Geprüft: Die
+      elf Rechenbeispiele des BMWSB (Stand 1.1.2025) und das Beispiel für
+      zwölf Haushaltsmitglieder aus den BMWSB-Hinweisen zu Nr. 19.31 WoGVwV
+      stehen als `example` in der Datei. Der Wohngeldrechner des Bundes ließ
+      sich nicht automatisch abfragen. Offen: Die Sprungstelle dort von Hand
+      nachrechnen.
+- [x] Stufe 2: Folgen des Wegfalls (`Gesetz/BKGG/Teilhabe.lean`). § 6b BKGG
+      knüpft Bildung und Teilhabe an den Bezug von Wohngeld oder
+      Kinderzuschlag, § 90 Abs. 4 SGB VIII den Erlass des Kita-Beitrags.
+      Bewiesen: Drei Personen mit einem Kind, Miete 700 Euro, ohne
+      Kinderzuschlag: Bei 3.584 statt 3.583 Euro Brutto fallen 10 Euro
+      Wohngeld und 15 Euro Teilhabe weg. Dass diese Familie keinen
+      Kinderzuschlag bekommt, ist Annahme und wird erst mit Stufe 4 geprüft.
+      Nach dem Wegfall des Erlasses bleibt die Einzelprüfung der
+      Zumutbarkeit, sie ist nicht abgebildet.
 - [ ] Stufe 3: Netto aus Brutto für Arbeitnehmer, Steuerklasse I und II:
       Beitragssätze, § 32a EStG, Lohnsteuer nur so weit, wie der Fall sie
       braucht. Prüfung gegen den Lohnsteuerrechner des BMF.
@@ -143,6 +150,15 @@ Zu berücksichtigende Miete (Höchstbetrag, Mietenstufe, Heizkosten- und
 Klimakomponente), Zahl der Haushaltsmitglieder, Bedarf nach dem SGB II,
 Kita-Beitrag, kein Vermögen, nur Lohn aus einer Beschäftigung, das ganze Jahr
 gleich hoch.
+
+### Beobachtungen zum Wortlaut
+
+- Anlage 3 WoGG verlangt „Festkommazahlen mit zehn Nachkommastellen“, sagt
+  aber nicht, ob die elfte Stelle gerundet oder abgeschnitten wird. Das
+  Rechenbeispiel in Nr. 19.11 WoGVwV rundet. Das Modell rundet auch. In
+  288.000 durchgerechneten Fällen ändert die Wahl keinen Betrag.
+- Nr. 19.21 WoGVwV rundet ab, wenn das aufgerundete Wohngeld die Miete
+  überstiege. Das steht nicht im Gesetz und ist nicht abgebildet.
 
 ### Abbruch
 

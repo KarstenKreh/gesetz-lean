@@ -22,11 +22,14 @@ ROEMISCH = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII
             "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIV": 14}
 
 
+ABWEICHEND = {"BKGG": "bkgg_1996"}
+
+
 def ordner(kuerzel):
     buch = re.fullmatch(r"SGB ([IVX]+)", kuerzel)
     if buch:
         return f"sgb_{ROEMISCH[buch.group(1)]}"
-    return kuerzel.lower()
+    return ABWEICHEND.get(kuerzel, kuerzel.lower())
 
 
 def abrufen(adresse, versuche):
@@ -102,9 +105,9 @@ class Gesetz:
         daten = json.loads(datei.read_text(encoding="utf-8"))
         return cls(kuerzel, daten["stand"], daten["normen"])
 
-    def auszug(self, nummern):
-        normen = {f"§ {n}": self.normen[f"§ {n}"] for n in nummern if f"§ {n}" in self.normen}
+    def auszug(self, bezeichnungen):
+        normen = {b: self.normen[b] for b in bezeichnungen if b in self.normen}
         return {"stand": self.stand, "normen": normen}
 
-    def text(self, nummer):
-        return self.normen.get(f"§ {nummer}")
+    def text(self, bez):
+        return self.normen.get(bez)
