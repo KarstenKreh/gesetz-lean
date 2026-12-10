@@ -23,6 +23,8 @@ Führt sie zu Ergebnissen, die niemand wollte?
   (`Gesetz/BGB/Geschaeftsfaehigkeit.lean`)
 - BWahlG §§ 1, 4, 5, 6: Sitzzuteilung, Sperrklausel, Zweitstimmendeckung
   (`Gesetz/BWahlG/Sitzzuteilung.lean`)
+- Bundestagswahl 2025: amtliche Zahlen aller Länder und Wahlkreise
+  (`Gesetz/BWahlG/Wahl2025.lean`, erzeugt von `werkzeug/wahl2025.py`)
 - SGB II §§ 11, 11b, 19: Absetzbeträge vom Erwerbseinkommen
   (`Gesetz/SGB2/Erwerbseinkommen.lean`)
 
@@ -39,6 +41,18 @@ Beispiele für bewiesene Sätze über das Gesetz:
   68.100 ergibt aus dem endgültigen Ergebnis der Bundeswahlleiterin genau die
   amtlichen 630 Sitze (`oberverteilung_2025`). Zahlen aus
   [Heft 3, Kapitel 6](https://bundeswahlleiterin.de/dam/jcr/7f69d540-a0cd-4bb4-a8ab-86edaa6f1258/btw25_sitzberechnung.pdf).
+- Auch die Unterverteilung auf die Landeslisten und die
+  Zweitstimmendeckung sind nachgerechnet, aus den
+  [offenen Daten der Bundeswahlleiterin](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata/btw25/csv/)
+  für alle 299 Wahlkreise. Das Modell trifft jede amtliche Entscheidung:
+  Genau 23 Wahlkreissieger bleiben ohne Sitz (`zweitstimmendeckung_2025`,
+  `ohne_sitz_2025`).
+- Die Sitzzahl hängt nicht davon ab, welchen der zulässigen Divisoren man
+  wählt (`zuteilung_haengt_nicht_vom_divisor_ab`).
+- Der Wortlaut der Sperrklausel und das geltende Recht fallen auseinander:
+  Nach der Entscheidung des Bundesverfassungsgerichts vom 30.7.2024 zählen
+  auch Parteien mit drei gewonnenen Wahlkreisen
+  (`sperrklausel_wortlaut_weicht_ab`).
 - Ein Wahlkreissieger kann ohne Sitz bleiben (`wahlkreissieger_ohne_sitz`).
 
 - Wer am 29. Februar 2008 geboren ist, wird am 1. März 2026 volljährig.

@@ -15,10 +15,18 @@ Rechtsfolge) in Lean beweist.
 Für USA, Kanada, Indien, die Schweiz, Ungarn, Brasilien und Japan gibt es
 Lean-Projekte. Fast alle prüfen die Struktur: tote Verweise, Dubletten,
 unmögliche Daten. Für Deutschland hält
-[lexifina/global-law](https://github.com/lexifina/global-law) ein Git-Archiv
-der Bundesgesetze, zwei Lean-Beweise zu Verweisfehlern und ein Modell der
-Einkommensteuer 2025. Eine Formalisierung des Inhalts deutscher Normen gibt es
-dort nicht.
+[lexifina/germany-law](https://github.com/lexifina/germany-law) ein Git-Archiv
+der Bundesgesetze und seit dem 15.11.2026 eine Liste von 15.737 mechanischen
+Treffern (abgelaufene Fristen, Verweise auf weggefallene Paragrafen,
+Sanktionsnormen ohne Bezugsnorm). Lean-Beweise dazu sind dort angekündigt.
+[lexifina/lean-tax-models](https://github.com/lexifina/lean-tax-models) enthält
+ein Modell der Einkommensteuer. Eine Formalisierung des Inhalts deutscher
+Normen mit Sätzen über das Gesetz gibt es dort nicht.
+
+Folge für dieses Projekt: Die Breite (Struktur) ist kein Alleinstellungsmerkmal
+mehr. Der Abgleich vom 2026-12-10 zeigt: Von 93 hier von Hand geprüften
+Verweisen auf weggefallene Paragrafen stehen 86 schon in Lexifinas Liste. Der
+eigene Beitrag liegt in der Tiefe.
 
 Vorbilder für den Inhalt: [Catala](https://catala-lang.org) und die Arbeiten
 von Sarah Lawsky zum Steuerrecht.
@@ -50,14 +58,16 @@ von Sarah Lawsky zum Steuerrecht.
       prüfen, wöchentlicher Lauf
 - [x] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
       Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen
-- [ ] M4 Verweisprüfung Bund: Werkzeug `werkzeug/verweise.py` steht und
-      findet Verweise auf weggefallene oder fehlende Paragrafen im selben
-      Gesetz. Offen: Kandidaten von Hand prüfen, Freigabe, Funde als
-      Lean-Sätze
-- [x] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean`. Oberverteilung 2025
-      nachgerechnet, kein negatives Stimmgewicht in der Oberverteilung
-      bewiesen. Offen: Unterverteilung und Zweitstimmendeckung mit den
-      amtlichen Zahlen aller Länder und Wahlkreise
+- [ ] M4 Verweisprüfung Bund: Werkzeug `werkzeug/verweise.py` steht. Alle 189
+      Kandidaten „weggefallen“ sind gelesen, 93 Verweise gegen das amtliche XML
+      bestätigt, mit Lexifina abgeglichen. Die Liste liegt lokal und ist nicht
+      veröffentlicht. Offen: Karstens Entscheidung, ob und wie die Liste
+      erscheint
+- [x] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean` und
+      `Gesetz/BWahlG/Wahl2025.lean`. Ober- und Unterverteilung 2025 und die
+      Zweitstimmendeckung aller 299 Wahlkreise stimmen mit dem amtlichen
+      Ergebnis überein. Kein negatives Stimmgewicht in der Oberverteilung
+      bewiesen
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
 - [ ] M7 Sozialleistungen, in Bausteinen:
   - [x] § 11b SGB II: Absetzbeträge vom Erwerbseinkommen
@@ -76,17 +86,46 @@ von Sarah Lawsky zum Steuerrecht.
 - Falscher Fund: Handprüfung und Freigabe vor Veröffentlichung.
 - Gesetz ändert sich: wöchentliche Wortlautprüfung.
 
-## Offen für den Prüfgang
+## Ergebnis des Prüfgangs vom 2026-12-10
 
-- § 190 BGB: Welche der zwei Lesarten herrscht? Kommentar prüfen.
-- § 5 Abs. 3 BWahlG: Bruchteil von genau 0,5 wird im Modell aufgerundet.
-  Das Gesetz lässt ihn offen.
-- BWahlG: Unterverteilung und Zweitstimmendeckung mit den amtlichen Zahlen
-  aller Länder und Wahlkreise nachrechnen.
-- Verweisprüfung: restliche Kandidaten von Hand prüfen, mit
-  lexifina/global-law abgleichen, Straf- und Bußgeldfälle rechtlich einordnen.
-- Sozialleistungen: Belege von ifo und ZEW zur Grenzbelastung prüfen.
-- Alle Docstrings und Annahmen noch einmal gegen den Wortlaut lesen.
+- § 4 Abs. 2 Satz 2 Nr. 2 BWahlG: Das Modell kannte die Maßgabe des
+  Bundesverfassungsgerichts nicht (drei Wahlkreise). Behoben. Die
+  Wortlautprüfung liest jetzt auch die Fußnoten der Quelle.
+- § 5 Abs. 3 BWahlG: Die Rundung bei genau 0,5 bleibt Modellannahme. Bewiesen
+  ist: Ohne einen solchen Bruchteil ist die Annahme ohne Wirkung, und 2025 gab
+  es in der Oberverteilung keinen (`rundung_2025_ohne_halbe`).
+- § 190 BGB: Die herrschende Lesart bleibt unklar. Frei lesbar ist nur
+  Prütting/Wegen/Weinreich, § 190 Rn. 1: Alte und neue Frist bilden eine
+  Einheit, § 193 gilt für das alte Fristende nicht. Für Prozessfristen beginnt
+  die Verlängerung nach BGH, 14.12.2005, IX ZB 198/04, erst nach dem nächsten
+  Werktag. Zur Zählweise am Monatsende fand sich keine Entscheidung. Die
+  Lesart bleibt Eingabe. Offen: MüKo, Staudinger oder Grüneberg in einer
+  Bibliothek nachschlagen.
+- Kalender: Bewiesen ist, dass die Tagesnummer je Tag um eins steigt
+  (`tagNummer_naechsterTag`). Der Wochentag hängt damit nur noch an einem
+  geprüften Ankertag.
+- Docstrings: Alle Fundstellen mit Absatz, Satz und Nummer von Hand gegen das
+  Abbild gelesen, keine Abweichung. Fehlende Normsätze zu § 188 Abs. 2, § 193
+  BGB und § 11b Abs. 3 Nr. 2, 3 SGB II ergänzt.
+- Grenzbelastung über 100 %: belegt für den Rechtsstand 2023 und 2025.
+  ifo/ZEW, BMAS-Forschungsbericht 629 (12/2023): bei parallelem Entzug von
+  Wohngeld und Kinderzuschlag „effektive Grenzbelastungen von zum Teil über
+  100 %“. Wissenschaftlicher Beirat beim BMF, „Reform der Grundsicherung“
+  (09/2023), und ifo für die IHK München (2025) sagen dasselbe. Ein
+  durchgerechnetes Zahlenbeispiel mit sinkendem Einkommen steht in keiner
+  gelesenen Quelle. Bester Kandidat für den Zielsatz: die Bagatellgrenze des
+  Wohngelds (unter 10 Euro entfällt es ganz).
+
+## Offen
+
+- § 4 Abs. 4 BWahlG (Mehrheitsklausel) ist nicht modelliert. Der Wortlaut „ein
+  Sitz mehr als die Hälfte der Sitze“ lässt offen, ob die alte oder die erhöhte
+  Gesamtzahl gemeint ist. Kandidat für einen Satz über das Gesetz.
+- § 4 Abs. 2 Satz 2 Nr. 1 BWahlG (Zweitstimmen der Wähler erfolgreicher
+  Einzelbewerber) ist nicht modelliert. 2025 gab es keinen solchen Fall.
+- Verweisprüfung: 394 Kandidaten der Art „fehlt“ sind nicht von Hand geprüft.
+  Stichproben zeigen fast nur Verweise auf andere Gesetze.
+- Fristen mit Dauer null sind nicht abgebildet (Annahme im Docstring).
 
 ## Offene Sätze
 
