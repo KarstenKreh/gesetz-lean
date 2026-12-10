@@ -50,8 +50,10 @@ von Sarah Lawsky zum Steuerrecht.
       prüfen, wöchentlicher Lauf
 - [x] M3 Fristen: `Gesetz/BGB/Fristen.lean` mit Datumstyp, §§ 187–193 BGB,
       Geschäftsfähigkeit auf Geburtsdatum und Stichtag umstellen
-- [ ] M4 Verweisprüfung Bund: alle Bundesgesetze einlesen, Lean prüft, dass
-      jedes Verweisziel existiert, Fundliste zur Freigabe
+- [ ] M4 Verweisprüfung Bund: Werkzeug `werkzeug/verweise.py` steht und
+      findet Verweise auf weggefallene oder fehlende Paragrafen im selben
+      Gesetz. Offen: Kandidaten von Hand prüfen, Freigabe, Funde als
+      Lean-Sätze
 - [ ] M5 Wahlrecht: `Gesetz/BWahlG/Sitzzuteilung.lean`, amtliches Ergebnis
       nachrechnen, Monotonie beweisen oder widerlegen
 - [ ] M6 Ankündigung mit Fundliste, nach Freigabe
