@@ -123,6 +123,10 @@ erreichbar, dient der tägliche Spiegel
 [QuantLaw/gesetze-im-internet](https://github.com/QuantLaw/gesetze-im-internet)
 als Ausweichquelle.
 
+## Verwandte Projekte
+
+- [lexifina/germany-law](https://github.com/lexifina/germany-law): das deutsche Recht als Git-Historie, jede Fassung als Commit, mit einer eigenen Trefferliste möglicher Fehler. 86 unserer 93 Funde stehen auch dort.
+
 ## Zitieren
 
 DOI für alle Versionen: [10.5281/zenodo.25047492](https://doi.org/10.5281/zenodo.25047492).
