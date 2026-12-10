@@ -76,6 +76,18 @@ von Sarah Lawsky zum Steuerrecht.
 - Falscher Fund: Handprüfung und Freigabe vor Veröffentlichung.
 - Gesetz ändert sich: wöchentliche Wortlautprüfung.
 
+## Offen für den Prüfgang
+
+- § 190 BGB: Welche der zwei Lesarten herrscht? Kommentar prüfen.
+- § 5 Abs. 3 BWahlG: Bruchteil von genau 0,5 wird im Modell aufgerundet.
+  Das Gesetz lässt ihn offen.
+- BWahlG: Unterverteilung und Zweitstimmendeckung mit den amtlichen Zahlen
+  aller Länder und Wahlkreise nachrechnen.
+- Verweisprüfung: restliche Kandidaten von Hand prüfen, mit
+  lexifina/global-law abgleichen, Straf- und Bußgeldfälle rechtlich einordnen.
+- Sozialleistungen: Belege von ifo und ZEW zur Grenzbelastung prüfen.
+- Alle Docstrings und Annahmen noch einmal gegen den Wortlaut lesen.
+
 ## Offene Sätze
 
 Noch keine.
