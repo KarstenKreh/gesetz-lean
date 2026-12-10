@@ -74,6 +74,7 @@ von Sarah Lawsky zum Steuerrecht.
   - [x] Release `v0.1.0` mit DOI über Zenodo: 10.5281/zenodo.25047492 (alle
         Versionen), neue Releases archiviert Zenodo von selbst
   - [x] Software Heritage: Archivierung angestoßen
+  - [x] Release `v0.2.0` (2026-12-10): Wohngeld und Folgen des Wegfalls
   - [ ] Reservoir: nimmt das Paket von selbst auf, sobald das Repo zwei
         Sterne hat
   - [x] Mail an Lexifina (2026-12-10): sieben Funde, die dort fehlen, Bitte
@@ -146,6 +147,16 @@ berücksichtigende Miete 500 Euro. Bei 2.174 Euro Brutto beträgt das Wohngeld
 - [ ] Stufe 4: Kinderzuschlag (§ 6a BKGG) und gleitender Entzug. Suche per
       Skript über Brutto, Miete und Haushalt, Beweis der Treffer in Lean.
       Haushalte: Alleinerziehende mit einem Kind, Paar mit zwei Kindern.
+
+### Einstieg für Stufe 3
+
+Gelesen am 2026-12-10: § 32a Abs. 1 EStG (Tarif ab 2026, Grundfreibetrag
+12.348 Euro) und § 39b Abs. 2 EStG (Hochrechnung mal zwölf, Abzug von
+Arbeitnehmer-Pauschbetrag, Sonderausgaben-Pauschbetrag und Vorsorgepauschale,
+Monatssteuer ein Zwölftel, Bruchteile eines Cents entfallen). Noch zu lesen:
+Beitragssätze und Bemessungsgrenzen (SGB III, V, VI, XI und die Verordnungen
+dazu), § 10c und § 24b EStG. Der Zusatzbeitrag der Krankenkasse hängt von der
+Kasse ab und wird Eingabe. Prüfung gegen den Lohnsteuerrechner des BMF.
 
 ### Annahmen, die Eingaben bleiben
 
