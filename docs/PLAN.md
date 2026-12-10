@@ -125,9 +125,12 @@ berücksichtigende Miete 500 Euro. Bei 2.174 Euro Brutto beträgt das Wohngeld
       jedes Netto, das höchstens um den Bruttozuwachs steigt. Geprüft: Die
       elf Rechenbeispiele des BMWSB (Stand 1.1.2025) und das Beispiel für
       zwölf Haushaltsmitglieder aus den BMWSB-Hinweisen zu Nr. 19.31 WoGVwV
-      stehen als `example` in der Datei. Der Wohngeldrechner des Bundes ließ
-      sich nicht automatisch abfragen. Offen: Die Sprungstelle dort von Hand
-      nachrechnen.
+      stehen als `example` in der Datei. Gegenprobe am Wohngeldrechner des BMWSB
+      (2026-12-10, Mietenstufe VII, Miete so gewählt, dass mit der
+      Heizkostenentlastung 500 und 700 Euro zu berücksichtigen sind,
+      Werbungskosten 102,50 Euro): 2.174 Euro ergibt 10, 2.175 Euro ergibt 0;
+      3.583 Euro ergibt 10, 3.584 Euro ergibt 0. Der Rechner rundet erst und
+      prüft dann die 10-Euro-Grenze, wie das Modell.
 - [x] Stufe 2: Folgen des Wegfalls (`Gesetz/BKGG/Teilhabe.lean`). § 6b BKGG
       knüpft Bildung und Teilhabe an den Bezug von Wohngeld oder
       Kinderzuschlag, § 90 Abs. 4 SGB VIII den Erlass des Kita-Beitrags.
