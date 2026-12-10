@@ -6,6 +6,9 @@ import Gesetz.WoGG.Hoehe
 
 /-! SGB VIII, Stand: „zuletzt geändert durch Art. 9 G v. 23.4.2026 I Nr. 111“ -/
 
+/-! Stand der Prüfung: Kein Fachjurist hat dieses Modell geprüft. Die Sätze folgen aus dem
+Wortlaut unter den Annahmen, die an den Definitionen stehen. -/
+
 namespace Gesetz.BKGG
 
 open Gesetz.WoGG

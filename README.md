@@ -41,6 +41,10 @@ are welcome.
 - Unbestimmte Rechtsbegriffe wie „krankhafte Störung der Geistestätigkeit“
   entscheidet kein Beweiser. Sie gehen als Annahme in das Modell ein und sind
   im Code als solche benannt.
+- Die Modelle hat noch kein Fachjurist geprüft. Das gilt besonders für die
+  Sozialleistungen (SGB II, Wohngeld, Bildung und Teilhabe): Die Ergebnisse
+  dort sind Rechenergebnisse aus dem Wortlaut unter den genannten Annahmen
+  und brauchen eine fachliche Prüfung, bevor jemand sich auf sie stützt.
 - Das Projekt ist keine Rechtsberatung und ersetzt keine Auslegung.
 
 ## Stand
@@ -55,6 +59,11 @@ are welcome.
   (`Gesetz/BWahlG/Wahl2025.lean`, erzeugt von `werkzeug/wahl2025.py`)
 - SGB II §§ 11, 11b, 19: Absetzbeträge vom Erwerbseinkommen
   (`Gesetz/SGB2/Erwerbseinkommen.lean`)
+- WoGG §§ 13, 14, 16, 19, 21 mit Anlagen 2 und 3: Höhe des Wohngeldes,
+  geprüft an zwölf Rechenbeispielen des Bundesbauministeriums
+  (`Gesetz/WoGG/Hoehe.lean`). Fachlich noch nicht geprüft
+- BKGG § 6b, SGB II § 28, SGB VIII § 90: Was am Bezug von Wohngeld hängt
+  (`Gesetz/BKGG/Teilhabe.lean`). Fachlich noch nicht geprüft
 
 Beispiele für bewiesene Sätze über das Gesetz:
 

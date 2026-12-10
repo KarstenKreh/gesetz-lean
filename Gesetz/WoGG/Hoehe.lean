@@ -2,6 +2,9 @@
 
 /-! EStG, Stand: „zuletzt geändert durch Art. 1 G v. 15.10.2026 I Nr. 307“ -/
 
+/-! Stand der Prüfung: Kein Fachjurist hat dieses Modell geprüft. Die Sätze folgen aus dem
+Wortlaut unter den Annahmen, die an den Definitionen stehen. -/
+
 namespace Gesetz.WoGG
 
 structure Werte where
